@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — LearnFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Temporary Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+
+<body class="auth-bg font-body min-h-screen flex">
+
+  <!-- Left: Auth form -->
+  <div class="flex-1 flex items-center justify-center px-6 py-12 order-2 lg:order-1">
+    <div class="auth-card w-full fade-up">
+
+      <!-- Mobile logo -->
+      <div class="flex items-center gap-2 mb-6">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <span class="font-head font-bold text-lg text-ink">Learn<span class="text-accent">Flow</span></span>
+        </a>
+      </div>
+
+      <h1 class="font-head text-3xl font-bold text-ink mb-1">Create account</h1>
+      <p class="text-muted text-sm mb-7">Start your learning journey for free</p>
+
+      <!-- Error message -->
+      <div id="signup-error" class="hidden bg-red-50 text-red-600 text-sm px-4 py-3 rounded-xl border border-red-100 mb-5"></div>
+
+      <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-4">
+
+        <div>
+          <label class="block text-sm font-semibold text-ink mb-1.5">Full Name</label>
+          <input id="signup-name" type="text" placeholder="Daniel Oboh"
+            class="input-field" autocomplete="name" required />
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-ink mb-1.5">Email address</label>
+          <input id="signup-email" type="email" placeholder="you@email.com"
+            class="input-field" autocomplete="email" required />
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-ink mb-1.5">Password</label>
+          <div class="relative">
+            <input id="signup-password" type="password" placeholder="Min. 6 characters"
+              class="input-field pr-12" autocomplete="new-password" required />
+            <button type="button" onclick="togglePwd('signup-password','eye-pwd')"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent p-1 transition-colors">
+              <span id="eye-pwd"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></span>
+            </button>
+          </div>
+          <!-- Password strength bar -->
+          <div class="mt-2">
+            <div class="flex gap-1 h-1">
+              <div id="str-1" class="flex-1 rounded bg-gray-200 transition-colors"></div>
+              <div id="str-2" class="flex-1 rounded bg-gray-200 transition-colors"></div>
+              <div id="str-3" class="flex-1 rounded bg-gray-200 transition-colors"></div>
+              <div id="str-4" class="flex-1 rounded bg-gray-200 transition-colors"></div>
+            </div>
+            <p id="str-text" class="text-xs text-muted mt-1"></p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-ink mb-1.5">Confirm Password</label>
+          <div class="relative">
+            <input id="signup-confirm" type="password" placeholder="Repeat password"
+              class="input-field pr-12" autocomplete="new-password" required />
+            <button type="button" onclick="togglePwd('signup-confirm','eye-confirm')"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent p-1 transition-colors">
+              <span id="eye-confirm"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="terms" class="w-4 h-4 mt-0.5 rounded accent-accent" required />
+          <label for="terms" class="text-sm text-muted leading-relaxed">
+            I agree to the <a href="#" class="text-accent font-semibold hover:underline">Terms of Service</a> and <a href="#" class="text-accent font-semibold hover:underline">Privacy Policy</a>
+          </label>
+        </div>
+
+        <button id="signup-btn" type="submit" class="btn-primary w-full justify-center py-4 text-base mt-2">
+          Create Account →
+        </button>
+
+      </form>
+
+      <p class="text-center text-sm text-muted mt-5">
+        Already have an account?
+        <a href="login.html" class="text-accent font-semibold hover:underline ml-1">Sign in →</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Right decorative panel -->
+  <div class="hidden lg:flex lg:w-1/2 right-panel relative overflow-hidden flex-col justify-between p-12 order-1 lg:order-2">
+    <div class="absolute inset-0 grid-pattern opacity-5"></div>
+    <div class="blob-1 top-0 right-0 opacity-20"></div>
+    <div class="blob-2 bottom-0 left-0 opacity-15"></div>
+
+    <!-- Brand -->
+    <a href="index.html" class="flex items-center gap-2 relative z-10">
+      <div class="w-9 h-9 bg-accent rounded-xl flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <span class="font-head font-bold text-xl text-white">Learn<span class="text-accent">Flow</span></span>
+    </a>
+
+    <!-- Main text -->
+    <div class="relative z-10">
+      <h2 class="font-head text-4xl font-bold text-white mb-4 leading-tight">
+        Your learning journey<br/>starts <span style="background:linear-gradient(135deg,#5B4EFF,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">right now</span>
+      </h2>
+      <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-sm">
+        Join thousands of learners who have transformed their careers with LearnFlow.
+      </p>
+
+      <!-- Steps -->
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
+          <div class="step-dot done">✓</div>
+          <div>
+            <div class="text-white font-medium text-sm">Create your account</div>
+            <div class="text-gray-500 text-xs">Takes less than 2 minutes</div>
+          </div>
+        </div>
+        <div class="w-px h-5 bg-white/10 ml-3.5"></div>
+        <div class="flex items-center gap-4">
+          <div class="step-dot active">2</div>
+          <div>
+            <div class="text-white font-medium text-sm">Explore courses</div>
+            <div class="text-gray-500 text-xs">Browse 200+ curated courses</div>
+          </div>
+        </div>
+        <div class="w-px h-5 bg-white/10 ml-3.5"></div>
+        <div class="flex items-center gap-4">
+          <div class="step-dot todo">3</div>
+          <div>
+            <div class="text-gray-400 font-medium text-sm">Start learning</div>
+            <div class="text-gray-500 text-xs">Track progress & earn badges</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom stat cards -->
+    <div class="relative z-10 grid grid-cols-3 gap-3">
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+        <div class="text-2xl font-head font-bold text-white">2K+</div>
+        <div class="text-gray-500 text-xs mt-1">Learners</div>
+      </div>
+      <div class="bg-accent/20 border border-accent/30 rounded-2xl p-4 text-center">
+        <div class="text-2xl font-head font-bold text-accent">200+</div>
+        <div class="text-gray-400 text-xs mt-1">Courses</div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
+        <div class="text-2xl font-head font-bold text-white">4.9★</div>
+        <div class="text-gray-500 text-xs mt-1">Rating</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+<script src="js/main.js"></script>
+<script>
+  redirectIfAuthed();
+
+  // Password strength
+  document.getElementById("signup-password")?.addEventListener("input", function() {
+    const val = this.value;
+    const bars = [document.getElementById("str-1"), document.getElementById("str-2"),
+                  document.getElementById("str-3"), document.getElementById("str-4")];
+    const label = document.getElementById("str-text");
+    let strength = 0;
+    if (val.length >= 6)   strength++;
+    if (val.length >= 10)  strength++;
+    if (/[A-Z]/.test(val) && /[0-9]/.test(val)) strength++;
+    if (/[!@#$%^&*]/.test(val)) strength++;
+
+    const colors = ["#F43F5E","#F5A623","#5B4EFF","#10B981"];
+    const labels = ["Weak","Fair","Good","Strong"];
+    bars.forEach((b,i) => b.style.background = i < strength ? colors[strength-1] : "#E3E3EA");
+    label.textContent = val.length > 0 ? labels[strength - 1] || "Weak" : "";
+    label.style.color = val.length > 0 ? (colors[strength - 1] || "#F43F5E") : "";
+  });
+</script>
+</html>
