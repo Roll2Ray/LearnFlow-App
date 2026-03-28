@@ -1,12 +1,12 @@
 
 /* ============================================================
    LearnFlow — Main Application Script
-   Auth: https://simple-crud-backend-6o49.onrender.com
+   Auth: https://simple-crud-backend-6o49.onrender.com/api/v1/auth
    Products: https://fakestoreapi.com/products
    ============================================================ */
    
 
-const API_BASE = "https://simple-crud-backend-6o49.onrender.com/api/v1/auth/register";
+const API_BASE = "https://simple-crud-backend-6o49.onrender.com/api/v1/auth";
 const STORE_API = "https://fakestoreapi.com";
 
 /* ── Token helpers ── */
@@ -97,11 +97,11 @@ async function handleSignup(e) {
   setLoading("signup-btn", true, "Sign Up");
 
   try {
-    const res  = await fetch(`${API_BASE}/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password })
-    });
+    const res = await fetch(`${API_BASE}/register`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name, email, password })
+});
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Registration failed");
 
@@ -133,7 +133,7 @@ async function handleLogin(e) {
   setLoading("login-btn", true, "Login");
 
   try {
-    const res  = await fetch(`${API_BASE}/auth/login`, {
+    const res  = await fetch(`${API_BASE}/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password })
@@ -163,7 +163,7 @@ async function handleForgot(e) {
   setLoading("forgot-btn", true, "Send Reset Link");
 
   try {
-    const res  = await fetch(`${API_BASE}/auth/forgot-password`, {
+    const res  = await fetch(`${API_BASE}/forgot-password`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email })
@@ -399,76 +399,24 @@ function populateUserUI() {
 
 //colors and font landing page
 tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:       '#0D0D1A',
-            surface:   '#F7F7FB',
-            accent:    '#5B4EFF',
-            'accent-lt':'#EDEBFF',
-            gold:      '#F5A623',
-            emerald:   '#10B981',
-            border:    '#E3E3EA',
-            muted:     '#6B7280',
-          },
-          fontFamily: {
-            head: ['Clash Display','Syne','sans-serif'],
-            body: ['Cabinet Grotesk','DM Sans','sans-serif'],
-          }
-        }
+  theme: {
+    extend: {
+      colors: {
+        ink:'#0D0D1A',
+        'ink-soft':'#1E1E2F',
+        surface:'#F7F7FB',
+        accent:'#5B4EFF',
+        'accent-lt':'#EDEBFF',
+        gold:'#F5A623',
+        emerald:'#10B981',
+        rose:'#F43F5E',
+        border:'#E3E3EA',
+        muted:'#6B7280',
+      },
+      fontFamily: {
+        head:['Clash Display','Syne','sans-serif'],
+        body:['Cabinet Grotesk','DM Sans','sans-serif']
       }
-    };
-
-//colors and font for login page
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:'#0D0D1A', surface:'#F7F7FB', accent:'#5B4EFF',
-            'accent-lt':'#EDEBFF', gold:'#F5A623', border:'#E3E3EA', muted:'#6B7280',
-          },
-          fontFamily: { head:['Clash Display','sans-serif'], body:['Cabinet Grotesk','sans-serif'] }
-        }
-      }
-    };
-
-//colors and font for signup-page
- tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:'#0D0D1A', surface:'#F7F7FB', accent:'#5B4EFF',
-            'accent-lt':'#EDEBFF', gold:'#F5A623', border:'#E3E3EA', muted:'#6B7280',
-          },
-          fontFamily: { head:['Clash Display','sans-serif'], body:['Cabinet Grotesk','sans-serif'] }
-        }
-      }
-    };
-
-    // colors and fonts for forgot PW page
-     tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:'#0D0D1A', surface:'#F7F7FB', accent:'#5B4EFF',
-            'accent-lt':'#EDEBFF', gold:'#F5A623', border:'#E3E3EA', muted:'#6B7280', emerald:'#10B981',
-          },
-          fontFamily: { head:['Clash Display','sans-serif'], body:['Cabinet Grotesk','sans-serif'] }
-        }
-      }
-    };
-
-//color and font for dashboad
- tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink:'#0D0D1A', 'ink-soft':'#1E1E2F', surface:'#F7F7FB', accent:'#5B4EFF',
-            'accent-lt':'#EDEBFF', gold:'#F5A623', emerald:'#10B981', rose:'#F43F5E',
-            border:'#E3E3EA', muted:'#6B7280',
-          },
-          fontFamily: { head:['Clash Display','sans-serif'], body:['Cabinet Grotesk','sans-serif'] }
-        }
-      }
-    };
-
+    }
+  }
+};

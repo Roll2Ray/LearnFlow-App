@@ -553,14 +553,14 @@ h1, h2, h3, h4, h5 {
       z-index: 50;
       display: none;
     }
-   /* .dropdown.show { display: block; }
+   .dropdown.show { display: block; }
     .dropdown-item {
       padding: 10px 14px; border-radius: 10px;
       font-size: 0.85rem; font-weight: 500;
       cursor: pointer; 
-      transition: background : 0.15s;
+      transition: background 0.15s;
       display: flex; 
-      align-items: center; gap-10px;
+      align-items: center; gap: 10px;
     }
     .dropdown-item:hover { background: #F7F7FB; }
     .dropdown-item.danger { color: #F43F5E; }
