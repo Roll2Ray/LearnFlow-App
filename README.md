@@ -14,8 +14,8 @@
 
 | Resource | Link |
 |---|---|
-| 🌐 Live Application | [learnflow-app.vercel.app](https://learnflow-app.vercel.app) |
-| 📁 GitHub Repository | [github.com/username/learnflow](https://github.com/username/learnflow) |
+| 🌐 Live Application | [learn-flow-app.vercel.app](https://learn-flow-app.vercel.app) |
+| 📁 GitHub Repository | [https://github.com/Roll2Ray/LearnFlow-App](https://github.com/Roll2Ray/LearnFlow-App) |
 
 ---
 
